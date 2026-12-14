@@ -1,0 +1,339 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagarika Enterprises | Mahindra Bolero &amp; Four-Wheeler Spare Parts — Serenda, Odisha</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        // Configure Tailwind theme tokens for Sagarika Enterprises
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B0F19',
+                        charcoal: '#111827',
+                        steel: '#1E293B',
+                        crimson: {
+                            DEFAULT: '#E31837',
+                            dark: '#B8102A'
+                        },
+                        amberGold: '#F59E0B'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Keyframes for smooth automotive animations & micro-interactions */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.62; transform: scale(1.08); }
+        }
+        @keyframes gearSpinCW {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes gearSpinCCW {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        @keyframes heroRise {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes panelFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulseGlow 6s ease-in-out infinite; }
+        .animate-gear-cw { animation: gearSpinCW 28s linear infinite; }
+        .animate-gear-ccw { animation: gearSpinCCW 22s linear infinite; }
+        .animate-panel-in { animation: panelFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Hero entry sequence */
+        .hero-1 { opacity: 0; animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards; }
+        .hero-2 { opacity: 0; animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards; }
+        .hero-3 { opacity: 0; animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards; }
+        .hero-4 { opacity: 0; animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards; }
+        .hero-5 { opacity: 0; animation: heroRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards; }
+
+        /* Scroll reveal states */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-26px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(26px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.is-visible, .reveal-left.is-visible, .reveal-right.is-visible {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* Metallic card styling & button shimmer */
+        .metallic-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+        }
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transform: translateX(-100%);
+        }
+        .btn-shimmer:hover::after {
+            animation: shimmerSweep 0.85s ease-in-out;
+        }
+
+        /* Navigation underline indicator */
+        .nav-item { position: relative; }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #E31837;
+            transition: width 0.3s ease;
+            border-radius: 9999px;
+        }
+        .nav-item:hover::after, .nav-item.active::after {
+            width: 100%;
+        }
+        .nav-item.active {
+            color: #E31837;
+            font-weight: 700;
+        }
+
+        /* Preloader dismissal transition */
+        #preloader {
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        #preloader.hidden-loader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-crimson selection:text-white overflow-x-hidden">
+
+    <!-- Animated Engineering Preloader -->
+    <div id="preloader" class="fixed inset-0 z-50 bg-obsidian flex flex-col items-center justify-center text-white">
+        <div class="relative w-20 h-20 flex items-center justify-center mb-4">
+            <div class="absolute inset-0 rounded-full border-2 border-dashed border-crimson/60 animate-gear-cw"></div>
+            <div class="w-12 h-12 rounded-2xl bg-crimson flex items-center justify-center shadow-lg shadow-crimson/40">
+                <i class="fa-solid fa-gears text-2xl text-white"></i>
+            </div>
+        </div>
+        <p class="font-display font-black tracking-wider text-base uppercase text-white">Sagarika Enterprises</p>
+        <p class="text-xs text-amberGold mt-1 font-medium">Serenda, Odisha • PIN 758035</p>
+    </div>
+
+    <!-- Top Utility Bar -->
+    <div class="bg-obsidian text-slate-300 text-xs py-2.5 px-4 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2 text-center sm:text-left">
+                <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <i class="fa-solid fa-location-dot text-crimson"></i>
+                <span>Near The World Hotel, Serenda, Odisha – <strong class="text-white font-semibold">758035</strong></span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+                <span class="hidden md:inline text-slate-400">Proprietors: <strong class="text-slate-200">Mr. Manoranjan Sethi &amp; Mr. Sidhartha Chakraborty</strong></span>
+                <span class="hidden md:inline text-slate-700">|</span>
+                <a href="tel:8763484851" class="hover:text-white transition flex items-center gap-1.5 font-semibold text-slate-200">
+                    <i class="fa-solid fa-phone text-crimson"></i> 8763484851
+                </a>
+                <span class="text-slate-700">/</span>
+                <a href="tel:9937112576" class="hover:text-white transition flex items-center gap-1.5 font-semibold text-slate-200">
+                    <i class="fa-solid fa-phone text-crimson"></i> 9937112576
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Header Navigation -->
+    <header id="site-header" class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="header-inner" class="flex justify-between items-center h-20 transition-all duration-300">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-crimson to-crimson-dark text-white flex items-center justify-center shadow-lg shadow-crimson/25 group-hover:scale-105 transition-transform duration-300">
+                        <i class="fa-solid fa-gears text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-black text-xl sm:text-2xl tracking-tight text-obsidian block leading-none">
+                            SAGARIKA <span class="text-crimson">ENTERPRISES</span>
+                        </span>
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-slate-500 mt-1 block">
+                            Mahindra Bolero &amp; 4-Wheeler Spares
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-7 font-medium text-sm text-slate-700">
+                    <a href="#home" class="nav-item active py-1 transition">Home</a>
+                    <a href="#mahindra-spotlight" class="nav-item py-1 transition flex items-center gap-1.5">
+                        Mahindra &amp; Bolero
+                        <span class="bg-red-50 text-crimson border border-red-200 text-[10px] font-extrabold px-2 py-0.5 rounded-full">OEM</span>
+                    </a>
+                    <a href="#catalog" class="nav-item py-1 transition">4-Wheeler Catalog</a>
+                    <a href="#proprietors" class="nav-item py-1 transition">Proprietors</a>
+                    <a href="#contact" class="nav-item py-1 transition">Location &amp; Contact</a>
+                </nav>
+
+                <!-- Desktop Action Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="openInquiryModal('Instant Stock Check')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-obsidian font-semibold text-sm hover:border-obsidian hover:bg-slate-100 transition">
+                        Check Stock
+                    </button>
+                    <a href="tel:8763484851" class="btn-shimmer px-4 py-2.5 rounded-xl bg-crimson text-white font-bold text-sm hover:bg-crimson-dark transition shadow-md shadow-crimson/20 flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume"></i> Call Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Trigger -->
+                <button id="mobile-menu-toggle" aria-label="Toggle Navigation Menu" class="lg:hidden p-3 rounded-xl text-obsidian hover:bg-slate-100 transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-1.5 shadow-2xl">
+            <a href="#home" class="drawer-link block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 hover:text-crimson">Home</a>
+            <a href="#mahindra-spotlight" class="drawer-link block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 hover:text-crimson">Mahindra &amp; Bolero Hub</a>
+            <a href="#catalog" class="drawer-link block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 hover:text-crimson">4-Wheeler Spare Parts</a>
+            <a href="#proprietors" class="drawer-link block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 hover:text-crimson">Proprietors</a>
+            <a href="#contact" class="drawer-link block px-4 py-3 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 hover:text-crimson">Location &amp; Contact</a>
+            <div class="pt-3 grid grid-cols-2 gap-3">
+                <a href="tel:8763484851" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-crimson text-white font-bold text-sm">
+                    <i class="fa-solid fa-phone"></i> 8763484851
+                </a>
+                <a href="tel:9937112576" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-obsidian text-white font-bold text-sm">
+                    <i class="fa-solid fa-phone"></i> 9937112576
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-obsidian text-white overflow-hidden">
+        <!-- Blueprint Grid & Ambient Lighting -->
+        <div class="absolute inset-0 opacity-[0.07] pointer-events-none" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 40px 40px;"></div>
+        <div class="absolute -top-32 -right-32 w-[30rem] h-[30rem] bg-crimson/25 rounded-full blur-[110px] animate-pulse-glow pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-24 w-[24rem] h-[24rem] bg-amberGold/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <!-- Rotating Mechanical Gears -->
+        <div class="hidden xl:block absolute right-10 top-12 opacity-[0.04] pointer-events-none">
+            <i class="fa-solid fa-gear text-[16rem] animate-gear-cw"></i>
+        </div>
+        <div class="hidden xl:block absolute right-64 top-56 opacity-[0.03] pointer-events-none">
+            <i class="fa-solid fa-gear text-[9rem] animate-gear-ccw"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="hero-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-steel/90 border border-slate-700/80 text-xs sm:text-sm font-semibold text-amberGold shadow-sm">
+                        <i class="fa-solid fa-shield-halved text-crimson"></i>
+                        <span>Near The World Hotel, Serenda, Odisha – 758035</span>
+                    </div>
+
+                    <h1 class="hero-2 font-display font-black text-3xl sm:text-5xl lg:text-[3.45rem] leading-[1.12] tracking-tight">
+                        Genuine <span class="text-transparent bg-clip-text bg-gradient-to-r from-crimson via-red-400 to-amberGold">Mahindra Bolero</span> &amp; Four-Wheeler Spares
+                    </h1>
+
+                    <p class="hero-3 text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        <strong class="text-white">Sagarika Enterprises</strong> is your trusted destination in <strong class="text-white">Serenda, Odisha (758035)</strong> for all <strong class="text-white">Mahindra parts</strong>—with specialized stock for <strong class="text-white">Mahindra Bolero</strong>—alongside complete spare parts for all four-wheelers.
+                    </p>
+
+                    <!-- Quick Catalog Search Bar -->
+                    <div class="hero-3 max-w-xl">
+                        <form id="hero-search-form" class="flex flex-col sm:flex-row gap-2 p-2 rounded-2xl bg-charcoal/95 border border-slate-700/90 shadow-xl">
+                            <div class="relative flex-1 flex items-center">
+                                <i class="fa-solid fa-magnifying-glass text-slate-400 ml-3.5"></i>
+                                <input type="text" id="hero-search-input" placeholder="Search Bolero clutch, brake pads, filters, shockers..." class="w-full bg-transparent text-white placeholder-slate-400 text-sm px-3 py-2.5 focus:outline-none">
+                            </div>
+                            <button type="submit" class="btn-shimmer px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition shrink-0">
+                                Find Parts
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Direct Helpline Call Buttons -->
+                    <div class="hero-4 flex flex-wrap gap-3 pt-1">
+                        <a href="tel:8763484851" class="btn-shimmer px-5 py-3.5 rounded-2xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm sm:text-base shadow-lg shadow-crimson/30 transition flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </span>
+                            <div class="text-left">
+                                <span class="block text-[10px] uppercase tracking-wider opacity-90 font-semibold">Primary Counter</span>
+                                <span>8763484851</span>
+                            </div>
+                        </a>
+
+                        <a href="tel:9937112576" class="px-5 py-3.5 rounded-2xl bg-steel hover:bg-slate-700 border border-slate-600/80 text-white font-bold text-sm sm:text-base transition flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-crimson/20 text-crimson flex items-center justify-center">
+                                <i class="fa-solid fa-phone"></i>
+                            </span>
+                            <div class="text-left">
+                                <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Secondary Counter</span>
+                                <span>9937112576</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Trust Strip -->
+                    <div class="hero-4 flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-400">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> All Mahindra Parts</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> Bolero Specialists</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> All 4-Wheeler Spares</span>
+                    </div>
+                </div>
+
+                <!-- Right Floating Stock Check Card -->
+                <div class="lg:col-span-5 hero-5">
+                    <div class="animate-float-slow bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200/90 relative">
+                        <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-obsidian text-amberGold text-[11px] font-extrabold uppercase tracking-wider shadow-md flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Serenda Store Des
